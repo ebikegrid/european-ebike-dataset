@@ -1,0 +1,196 @@
+{
+    "profile": "tabular-data-package",
+    "name": "ebikegrid-open-dataset",
+    "title": "ebikegrid European E-Bike Open Dataset",
+    "description": "Open dataset of e-bike models sold in Europe: specifications with their recorded sources, and lowest current EUR prices, published by ebikegrid under CC BY 4.0.",
+    "homepage": "https://ebikegrid.com/data/",
+    "licenses": [
+        {
+            "name": "CC-BY-4.0",
+            "title": "Creative Commons Attribution 4.0 International",
+            "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+    ],
+    "sources": [
+        {
+            "title": "ebikegrid",
+            "path": "https://ebikegrid.com/"
+        }
+    ],
+    "rowCount": 492,
+    "bytes": 190980,
+    "sha256": "8e58cb00f9d8f58ca278e8d9827fb3a18513e190dfb395e337cc5a5c1c7e4507",
+    "resources": [
+        {
+            "name": "ebikes",
+            "profile": "tabular-data-resource",
+            "path": "ebikes.csv",
+            "format": "csv",
+            "mediatype": "text/csv",
+            "encoding": "utf-8",
+            "bytes": 190980,
+            "hash": "sha256:8e58cb00f9d8f58ca278e8d9827fb3a18513e190dfb395e337cc5a5c1c7e4507",
+            "sha256": "8e58cb00f9d8f58ca278e8d9827fb3a18513e190dfb395e337cc5a5c1c7e4507",
+            "rowCount": 492,
+            "dialect": {
+                "csv": {
+                    "delimiter": ",",
+                    "quoteChar": "\"",
+                    "lineTerminator": "\r\n",
+                    "header": true
+                }
+            },
+            "schema": {
+                "fields": [
+                    {
+                        "name": "brand",
+                        "type": "string",
+                        "description": "Display name of the e-bike brand."
+                    },
+                    {
+                        "name": "brand_slug",
+                        "type": "string",
+                        "description": "Canonical lowercase ASCII slug of the brand."
+                    },
+                    {
+                        "name": "model",
+                        "type": "string",
+                        "description": "Display name of the e-bike model."
+                    },
+                    {
+                        "name": "model_slug",
+                        "type": "string",
+                        "description": "Canonical lowercase ASCII slug of the model."
+                    },
+                    {
+                        "name": "category",
+                        "type": "string",
+                        "description": "Normalized e-bike category code (for example city, trekking, cargo)."
+                    },
+                    {
+                        "name": "motor",
+                        "type": "string",
+                        "description": "Motor system name or code when specified."
+                    },
+                    {
+                        "name": "torque_nm",
+                        "type": "integer",
+                        "description": "Peak motor torque in Newton-meters (Nm)."
+                    },
+                    {
+                        "name": "battery_wh",
+                        "type": "integer",
+                        "description": "Battery capacity in watt-hours (Wh)."
+                    },
+                    {
+                        "name": "weight_kg",
+                        "type": "number",
+                        "description": "Complete bike weight in kilograms (kg)."
+                    },
+                    {
+                        "name": "weight_without_battery_kg",
+                        "type": "number",
+                        "description": "Bike weight without the battery in kilograms (kg)."
+                    },
+                    {
+                        "name": "battery_weight_kg",
+                        "type": "number",
+                        "description": "Weight of the battery alone in kilograms (kg)."
+                    },
+                    {
+                        "name": "price_eur",
+                        "type": "number",
+                        "description": "Lowest visible verified EUR offer price."
+                    },
+                    {
+                        "name": "eur_per_wh",
+                        "type": "number",
+                        "description": "Energy-to-price ratio (price_eur / battery_wh)."
+                    },
+                    {
+                        "name": "model_url",
+                        "type": "string",
+                        "description": "Canonical model detail URL on ebikegrid.",
+                        "format": "uri"
+                    },
+                    {
+                        "name": "license",
+                        "type": "string",
+                        "description": "SPDX license identifier for the dataset row (CC-BY-4.0)."
+                    },
+                    {
+                        "name": "battery_wh_source_url",
+                        "type": "string",
+                        "description": "Page the battery capacity was read from (empty when no source is recorded).",
+                        "format": "uri"
+                    },
+                    {
+                        "name": "battery_wh_verified_on",
+                        "type": "date",
+                        "description": "Date (YYYY-MM-DD) the battery capacity was last checked against its source."
+                    },
+                    {
+                        "name": "weight_kg_source_url",
+                        "type": "string",
+                        "description": "Page the weight was read from (empty when no source is recorded).",
+                        "format": "uri"
+                    },
+                    {
+                        "name": "weight_kg_verified_on",
+                        "type": "date",
+                        "description": "Date (YYYY-MM-DD) the weight was last checked against its source."
+                    },
+                    {
+                        "name": "weight_without_battery_kg_source_url",
+                        "type": "string",
+                        "description": "Page the weight without battery was read from (empty when no source is recorded).",
+                        "format": "uri"
+                    },
+                    {
+                        "name": "weight_without_battery_kg_verified_on",
+                        "type": "date",
+                        "description": "Date (YYYY-MM-DD) the weight without battery was last checked against its source."
+                    },
+                    {
+                        "name": "battery_weight_kg_source_url",
+                        "type": "string",
+                        "description": "Page the battery weight was read from (empty when no source is recorded).",
+                        "format": "uri"
+                    },
+                    {
+                        "name": "battery_weight_kg_verified_on",
+                        "type": "date",
+                        "description": "Date (YYYY-MM-DD) the battery weight was last checked against its source."
+                    },
+                    {
+                        "name": "torque_nm_source_url",
+                        "type": "string",
+                        "description": "Page the motor torque was read from (empty when no source is recorded).",
+                        "format": "uri"
+                    },
+                    {
+                        "name": "torque_nm_verified_on",
+                        "type": "date",
+                        "description": "Date (YYYY-MM-DD) the motor torque was last checked against its source."
+                    },
+                    {
+                        "name": "completeness",
+                        "type": "number",
+                        "description": "Share of the four key specifications present in this row (battery_wh, weight_kg or weight_without_battery_kg, motor, torque_nm), from 0.00 to 1.00."
+                    }
+                ]
+            }
+        },
+        {
+            "name": "ebikes-gzip",
+            "path": "ebikes.csv.gz",
+            "format": "csv.gz",
+            "mediatype": "application/gzip",
+            "compression": "gzip",
+            "bytes": 21310,
+            "hash": "sha256:968df6fbe0d9c983b1ca267947f8ec712a26587c7de1fd14d5cf73fb0f171aef",
+            "sha256": "968df6fbe0d9c983b1ca267947f8ec712a26587c7de1fd14d5cf73fb0f171aef",
+            "rowCount": 492
+        }
+    ]
+}

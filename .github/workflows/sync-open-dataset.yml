@@ -1,0 +1,57 @@
+name: Sync Open Dataset from ebikegrid.com
+
+on:
+  schedule:
+    - cron: "15 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch and verify dataset artifacts
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://ebikegrid.com/data/ebikes.csv" -o ebikes.csv.tmp
+          curl -fsSL "https://ebikegrid.com/data/ebikes.csv.gz" -o ebikes.csv.gz.tmp
+          curl -fsSL "https://ebikegrid.com/data/datapackage.json" -o datapackage.json.tmp
+          curl -fsSL "https://ebikegrid.com/data/LICENSE-CC-BY-4.0.txt" -o LICENSE.tmp
+          python3 - <<'PY'
+          import gzip, hashlib, json, pathlib, re, datetime
+          csv_bytes = pathlib.Path("ebikes.csv.tmp").read_bytes()
+          gz_bytes = pathlib.Path("ebikes.csv.gz.tmp").read_bytes()
+          pkg = json.loads(pathlib.Path("datapackage.json.tmp").read_text(encoding="utf-8"))
+          sha = hashlib.sha256(csv_bytes).hexdigest()
+          if pkg.get("sha256") != sha:
+              raise SystemExit(f"SHA-256 mismatch: expected {pkg.get('sha256')}, got {sha}")
+          if gzip.decompress(gz_bytes) != csv_bytes:
+              raise SystemExit("ebikes.csv.gz does not decompress to ebikes.csv")
+          if int(pkg.get("rowCount", 0)) < 50:
+              raise SystemExit(f"Refusing sync: rowCount {pkg.get('rowCount')} below safety threshold")
+          for name in ("ebikes.csv", "ebikes.csv.gz", "datapackage.json", "LICENSE"):
+              pathlib.Path(name + ".tmp").replace(pathlib.Path(name))
+          today = datetime.date.today().isoformat()
+          cff = pathlib.Path("CITATION.cff")
+          if cff.exists():
+              text = cff.read_text(encoding="utf-8")
+              text = re.sub(r'^version: ".*"$', f'version: "{today}"', text, flags=re.M)
+              text = re.sub(r'^date-released: ".*"$', f'date-released: "{today}"', text, flags=re.M)
+              cff.write_text(text, encoding="utf-8")
+          PY
+
+      - name: Commit updated snapshot
+        run: |
+          if git diff --quiet -- ebikes.csv datapackage.json LICENSE; then
+            echo "Dataset unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ebikes.csv ebikes.csv.gz datapackage.json LICENSE CITATION.cff
+          git commit -m "chore(dataset): sync snapshot $(date -u +%Y-%m-%d)"
+          git push

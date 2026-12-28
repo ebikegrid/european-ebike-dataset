@@ -1,0 +1,158 @@
+{
+    "title": "European E-Bike Specifications & EUR Prices",
+    "subtitle": "Verified e-bike battery Wh, weight, motor torque, EUR prices & €/Wh (ebikegrid)",
+    "id": "ebikegrid/european-ebike-dataset",
+    "licenses": [
+        {
+            "name": "CC-BY-4.0"
+        }
+    ],
+    "keywords": [
+        "cycling",
+        "transportation",
+        "europe",
+        "clean energy",
+        "retail and shopping"
+    ],
+    "description": "Open tabular dataset of **492 e-bike models** across **22 brands** sold in Europe (snapshot `2026-12-28`), published by [ebikegrid](https://ebikegrid.com/) under **CC BY 4.0**.\n\nEvery specification column (`battery_wh`, `weight_kg`, `torque_nm`) is extracted from manufacturer product pages with verbatim quote verification and paired with its recorded `_source_url` and `_verified_on` date. Prices represent the lowest currently verified EUR storefront offer, with `eur_per_wh = price_eur / battery_wh`.\n\n### Links & Methodology\n- Canonical dataset & SHA-256 checksums: https://ebikegrid.com/data/\n- Verification & Wh/km methodology: https://ebikegrid.com/methodology/\n- Study — Claimed vs. estimated e-bike range: https://ebikegrid.com/reports/claimed-vs-estimated-range/\n- Study — Battery value (€/Wh) in Europe: https://ebikegrid.com/reports/eur-per-wh-battery-value/\n- Study — Real complete e-bike weights: https://ebikegrid.com/reports/ebike-weight-study/\n\n**Attribution (CC BY 4.0):** `ebikegrid (https://ebikegrid.com/data/) — CC BY 4.0`",
+    "resources": [
+        {
+            "path": "ebikes.csv",
+            "description": "Active European e-bike models with verified technical specifications, lowest current EUR prices, €/Wh, and manufacturer source URLs.",
+            "schema": {
+                "fields": [
+                    {
+                        "name": "brand",
+                        "type": "string",
+                        "description": "Display name of the e-bike brand."
+                    },
+                    {
+                        "name": "brand_slug",
+                        "type": "string",
+                        "description": "Canonical lowercase ASCII slug of the brand."
+                    },
+                    {
+                        "name": "model",
+                        "type": "string",
+                        "description": "Display name of the e-bike model."
+                    },
+                    {
+                        "name": "model_slug",
+                        "type": "string",
+                        "description": "Canonical lowercase ASCII slug of the model."
+                    },
+                    {
+                        "name": "category",
+                        "type": "string",
+                        "description": "Normalized e-bike category code (for example city, trekking, cargo)."
+                    },
+                    {
+                        "name": "motor",
+                        "type": "string",
+                        "description": "Motor system name or code when specified."
+                    },
+                    {
+                        "name": "torque_nm",
+                        "type": "integer",
+                        "description": "Peak motor torque in Newton-meters (Nm)."
+                    },
+                    {
+                        "name": "battery_wh",
+                        "type": "integer",
+                        "description": "Battery capacity in watt-hours (Wh)."
+                    },
+                    {
+                        "name": "weight_kg",
+                        "type": "number",
+                        "description": "Complete bike weight in kilograms (kg)."
+                    },
+                    {
+                        "name": "weight_without_battery_kg",
+                        "type": "number",
+                        "description": "Bike weight without the battery in kilograms (kg)."
+                    },
+                    {
+                        "name": "battery_weight_kg",
+                        "type": "number",
+                        "description": "Weight of the battery alone in kilograms (kg)."
+                    },
+                    {
+                        "name": "price_eur",
+                        "type": "number",
+                        "description": "Lowest visible verified EUR offer price."
+                    },
+                    {
+                        "name": "eur_per_wh",
+                        "type": "number",
+                        "description": "Energy-to-price ratio (price_eur / battery_wh)."
+                    },
+                    {
+                        "name": "model_url",
+                        "type": "string",
+                        "description": "Canonical model detail URL on ebikegrid."
+                    },
+                    {
+                        "name": "license",
+                        "type": "string",
+                        "description": "SPDX license identifier for the dataset row (CC-BY-4.0)."
+                    },
+                    {
+                        "name": "battery_wh_source_url",
+                        "type": "string",
+                        "description": "Page the battery capacity was read from (empty when no source is recorded)."
+                    },
+                    {
+                        "name": "battery_wh_verified_on",
+                        "type": "date",
+                        "description": "Date (YYYY-MM-DD) the battery capacity was last checked against its source."
+                    },
+                    {
+                        "name": "weight_kg_source_url",
+                        "type": "string",
+                        "description": "Page the weight was read from (empty when no source is recorded)."
+                    },
+                    {
+                        "name": "weight_kg_verified_on",
+                        "type": "date",
+                        "description": "Date (YYYY-MM-DD) the weight was last checked against its source."
+                    },
+                    {
+                        "name": "weight_without_battery_kg_source_url",
+                        "type": "string",
+                        "description": "Page the weight without battery was read from (empty when no source is recorded)."
+                    },
+                    {
+                        "name": "weight_without_battery_kg_verified_on",
+                        "type": "date",
+                        "description": "Date (YYYY-MM-DD) the weight without battery was last checked against its source."
+                    },
+                    {
+                        "name": "battery_weight_kg_source_url",
+                        "type": "string",
+                        "description": "Page the battery weight was read from (empty when no source is recorded)."
+                    },
+                    {
+                        "name": "battery_weight_kg_verified_on",
+                        "type": "date",
+                        "description": "Date (YYYY-MM-DD) the battery weight was last checked against its source."
+                    },
+                    {
+                        "name": "torque_nm_source_url",
+                        "type": "string",
+                        "description": "Page the motor torque was read from (empty when no source is recorded)."
+                    },
+                    {
+                        "name": "torque_nm_verified_on",
+                        "type": "date",
+                        "description": "Date (YYYY-MM-DD) the motor torque was last checked against its source."
+                    },
+                    {
+                        "name": "completeness",
+                        "type": "number",
+                        "description": "Share of the four key specifications present in this row (battery_wh, weight_kg or weight_without_battery_kg, motor, torque_nm), from 0.00 to 1.00."
+                    }
+                ]
+            }
+        }
+    ]
+}
