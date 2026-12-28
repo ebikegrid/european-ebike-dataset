@@ -5,6 +5,7 @@ type: dataset
 authors:
   - name: "ebikegrid"
     website: "https://ebikegrid.com/"
+doi: "10.5281/zenodo.25733202"
 repository-code: "https://github.com/ebikegrid/european-ebike-dataset"
 url: "https://ebikegrid.com/data/"
 abstract: "Open dataset of 492 e-bike models across 22 brands sold in Europe with quote-verified technical specifications, recorded manufacturer source URLs, lowest current EUR prices, and EUR/Wh battery energy value."

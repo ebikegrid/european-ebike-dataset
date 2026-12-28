@@ -1,8 +1,11 @@
 # European E-Bike Open Dataset (ebikegrid)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25733202.svg)](https://doi.org/10.5281/zenodo.25733202)
+
 Open tabular dataset of **492 active e-bike models** across **22 brands** sold in Europe, with quote-verified technical specifications, manufacturer provenance URLs, lowest current EUR prices, and battery energy value (`€/Wh`). Published by **[ebikegrid](https://ebikegrid.com/)** under **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**.
 
 - **Canonical dataset hub**: [https://ebikegrid.com/data/](https://ebikegrid.com/data/)
+- **DOI (Zenodo / CERN)**: [10.5281/zenodo.25733202](https://doi.org/10.5281/zenodo.25733202)
 - **Interactive e-bike catalog**: [https://ebikegrid.com/e-bikes/](https://ebikegrid.com/e-bikes/)
 - **Methodology & provenance policy**: [https://ebikegrid.com/methodology/](https://ebikegrid.com/methodology/)
 - **Snapshot date**: `2026-12-28`
@@ -113,6 +116,7 @@ Data source: <a href="https://ebikegrid.com/data/" rel="noopener">ebikegrid Euro
   title        = {{ebikegrid European E-Bike Open Dataset}},
   year         = {2026},
   version      = {2026-12-28},
+  doi          = {10.5281/zenodo.25733202},
   url          = {https://ebikegrid.com/data/},
   note         = {GitHub mirror: https://github.com/ebikegrid/european-ebike-dataset — Licensed under CC BY 4.0}
 }
