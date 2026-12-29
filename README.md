@@ -6,6 +6,7 @@ Open tabular dataset of **492 active e-bike models** across **22 brands** sold i
 
 - **Canonical dataset hub**: [https://ebikegrid.com/data/](https://ebikegrid.com/data/)
 - **DOI (Zenodo / CERN)**: [10.5281/zenodo.25733202](https://doi.org/10.5281/zenodo.25733202)
+- **Kaggle mirror**: [https://www.kaggle.com/datasets/ebikegrid/european-e-bike-specs-and-eur-prices](https://www.kaggle.com/datasets/ebikegrid/european-e-bike-specs-and-eur-prices)
 - **Interactive e-bike catalog**: [https://ebikegrid.com/e-bikes/](https://ebikegrid.com/e-bikes/)
 - **Methodology & provenance policy**: [https://ebikegrid.com/methodology/](https://ebikegrid.com/methodology/)
 - **Snapshot date**: `2026-12-28`

@@ -14,15 +14,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch and verify dataset artifacts
+      - name: Fetch, verify, and refresh dataset metadata
         run: |
           set -euo pipefail
-          curl -fsSL "https://ebikegrid.com/data/ebikes.csv" -o ebikes.csv.tmp
-          curl -fsSL "https://ebikegrid.com/data/ebikes.csv.gz" -o ebikes.csv.gz.tmp
-          curl -fsSL "https://ebikegrid.com/data/datapackage.json" -o datapackage.json.tmp
-          curl -fsSL "https://ebikegrid.com/data/LICENSE-CC-BY-4.0.txt" -o LICENSE.tmp
+          UA="ebikegrid-open-dataset-sync/1.0 (+https://github.com/ebikegrid/european-ebike-dataset)"
+          curl -fsSL -A "$UA" "https://ebikegrid.com/data/ebikes.csv" -o ebikes.csv.tmp
+          curl -fsSL -A "$UA" "https://ebikegrid.com/data/ebikes.csv.gz" -o ebikes.csv.gz.tmp
+          curl -fsSL -A "$UA" "https://ebikegrid.com/data/datapackage.json" -o datapackage.json.tmp
+          curl -fsSL -A "$UA" "https://ebikegrid.com/data/LICENSE-CC-BY-4.0.txt" -o LICENSE.tmp
           python3 - <<'PY'
-          import gzip, hashlib, json, pathlib, re, datetime
+          import csv, datetime, gzip, hashlib, io, json, pathlib, re, statistics
+
           csv_bytes = pathlib.Path("ebikes.csv.tmp").read_bytes()
           gz_bytes = pathlib.Path("ebikes.csv.gz.tmp").read_bytes()
           pkg = json.loads(pathlib.Path("datapackage.json.tmp").read_text(encoding="utf-8"))
@@ -31,17 +33,137 @@ jobs:
               raise SystemExit(f"SHA-256 mismatch: expected {pkg.get('sha256')}, got {sha}")
           if gzip.decompress(gz_bytes) != csv_bytes:
               raise SystemExit("ebikes.csv.gz does not decompress to ebikes.csv")
-          if int(pkg.get("rowCount", 0)) < 50:
-              raise SystemExit(f"Refusing sync: rowCount {pkg.get('rowCount')} below safety threshold")
+          row_count = int(pkg.get("rowCount", 0))
+          if row_count < 50:
+              raise SystemExit(f"Refusing sync: rowCount {row_count} below safety threshold")
+
           for name in ("ebikes.csv", "ebikes.csv.gz", "datapackage.json", "LICENSE"):
               pathlib.Path(name + ".tmp").replace(pathlib.Path(name))
+
+          rows = list(csv.DictReader(io.StringIO(csv_bytes.decode("utf-8"))))
+          if len(rows) != row_count:
+              raise SystemExit(f"CSV row count {len(rows)} != datapackage rowCount {row_count}")
+
+          def pos_float(val):
+              try:
+                  v = float((val or "").strip())
+                  return v if v > 0 else None
+              except ValueError:
+                  return None
+
+          def fmt_price(v):
+              return f"€{int(round(v)):,}" if abs(v - round(v)) < 1e-6 else f"€{v:,.2f}"
+
+          def fmt_num(v, dec=1):
+              return f"{int(round(v)):,}" if abs(v - round(v)) < 1e-6 else f"{v:,.{dec}f}"
+
+          def model_link(r):
+              b, m = (r.get("brand") or "").strip(), (r.get("model") or "").strip()
+              name = m if m.lower().startswith((b + " ").lower()) or m.lower() == b.lower() else f"{b} {m}".strip()
+              for ch in ("\\", "|", "[", "]"):
+                  name = name.replace(ch, "\\" + ch)
+              u = (r.get("model_url") or "").strip()
+              return f"[{name}]({u})" if u else name
+
+          cat_labels = {
+              "city": "City", "commuter": "Commuter", "trekking": "Trekking",
+              "mountain": "Mountain (e-MTB)", "suv": "SUV & Allroad", "cargo": "Cargo",
+              "folding": "Folding", "compact": "Compact", "gravel": "Gravel",
+              "road": "Road", "fatbike": "Fatbike", "speed_pedelec": "Speed Pedelec (45 km/h)",
+          }
+          brands = {r["brand_slug"].strip() for r in rows if (r.get("brand_slug") or "").strip()}
+          by_cat = {}
+          prices, bats, eur_whs, weights = [], [], [], []
+          src_cols = [c for c in (rows[0].keys() if rows else []) if c.endswith("_source_url")]
+          prov_count = 0
+          for r in rows:
+              cat = (r.get("category") or "").strip()
+              if cat and cat != "unclassified":
+                  by_cat.setdefault(cat, []).append(r)
+              for arr, col in ((prices, "price_eur"), (bats, "battery_wh"), (eur_whs, "eur_per_wh"), (weights, "weight_kg")):
+                  v = pos_float(r.get(col))
+                  if v is not None:
+                      arr.append(v)
+              if any((r.get(c) or "").strip() for c in src_cols):
+                  prov_count += 1
+
           today = datetime.date.today().isoformat()
-          cff = pathlib.Path("CITATION.cff")
-          if cff.exists():
-              text = cff.read_text(encoding="utf-8")
-              text = re.sub(r'^version: ".*"$', f'version: "{today}"', text, flags=re.M)
-              text = re.sub(r'^date-released: ".*"$', f'date-released: "{today}"', text, flags=re.M)
-              cff.write_text(text, encoding="utf-8")
+          year = today[:4]
+          brand_count = len(brands)
+          cat_count = len(by_cat)
+
+          cff_path = pathlib.Path("CITATION.cff")
+          if cff_path.exists():
+              cff = cff_path.read_text(encoding="utf-8")
+              cff = re.sub(r'^version: ".*"$', f'version: "{today}"', cff, flags=re.M)
+              cff = re.sub(r'^date-released: ".*"$', f'date-released: "{today}"', cff, flags=re.M)
+              cff = re.sub(r'Open dataset of \d+ e-bike models across \d+ brands', f'Open dataset of {row_count} e-bike models across {brand_count} brands', cff)
+              cff_path.write_text(cff, encoding="utf-8")
+
+          meta_path = pathlib.Path("dataset-metadata.json")
+          if meta_path.exists():
+              meta = json.loads(meta_path.read_text(encoding="utf-8"))
+              desc = meta.get("description", "")
+              desc = re.sub(r'\*\*\d+ e-bike models\*\* across \*\*\d+ brands\*\* sold in Europe \(snapshot `[^`]+`\)', f'**{row_count} e-bike models** across **{brand_count} brands** sold in Europe (snapshot `{today}`)', desc)
+              meta["description"] = desc
+              meta_path.write_text(json.dumps(meta, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
+
+          readme_path = pathlib.Path("README.md")
+          if readme_path.exists():
+              md = readme_path.read_text(encoding="utf-8")
+              md = re.sub(r'\*\*[\d,]+ active e-bike models\*\* across \*\*[\d,]+ brands\*\*', f'**{row_count:,} active e-bike models** across **{brand_count:,} brands**', md)
+              md = re.sub(r'- \*\*Snapshot date\*\*: `[^`]+`', f'- **Snapshot date**: `{today}`', md)
+              md = re.sub(r'- \*\*SHA-256 \(`ebikes\.csv`\)\*\*: `[0-9a-f]+`', f'- **SHA-256 (`ebikes.csv`)**: `{sha}`', md)
+              figs = [
+                  "## Key European Market Figures in This Snapshot",
+                  "",
+                  f"- **Tracked models**: {row_count:,} across {brand_count:,} brands and {cat_count:,} categories",
+                  f"- **Models with recorded manufacturer source URLs**: {prov_count:,}",
+              ]
+              if prices: figs.append(f"- **Median lowest EUR price**: {fmt_price(statistics.median(prices))}")
+              if bats: figs.append(f"- **Median battery capacity**: {fmt_num(statistics.median(bats))} Wh")
+              if eur_whs: figs.append(f"- **Median battery value**: {statistics.median(eur_whs):.2f} €/Wh")
+              if weights: figs.append(f"- **Median complete weight (including battery)**: {statistics.median(weights):.1f} kg")
+
+              cat_lines = [
+                  "## Category Summary",
+                  "",
+                  "| Category | Models | Median Price | Median Battery | Median €/Wh | Lowest €/Wh | Lightest Complete Weight |",
+                  "| --- | ---: | ---: | ---: | ---: | --- | --- |",
+              ]
+              for code in sorted(by_cat, key=lambda k: (-len(by_cat[k]), k)):
+                  crows = by_cat[code]
+                  if len(crows) < 5:
+                      continue
+                  slug = code.replace("_", "-")
+                  label = cat_labels.get(code, code.replace("_", " ").title())
+                  cp = [v for r in crows if (v := pos_float(r.get("price_eur"))) is not None]
+                  cb = [v for r in crows if (v := pos_float(r.get("battery_wh"))) is not None]
+                  ce = [(v, r) for r in crows if (v := pos_float(r.get("eur_per_wh"))) is not None]
+                  cw = [(v, r) for r in crows if (v := pos_float(r.get("weight_kg"))) is not None]
+                  best_e = min(ce, key=lambda x: x[0]) if ce else None
+                  best_w = min(cw, key=lambda x: x[0]) if cw else None
+                  cat_url = f"https://ebikegrid.com/e-bikes/{slug}/"
+                  cat_lines.append(
+                      f"| [{label}]({cat_url}) | {len(crows):,} | "
+                      f"{fmt_price(statistics.median(cp)) if cp else '—'} | "
+                      f"{fmt_num(statistics.median(cb)) + ' Wh' if cb else '—'} | "
+                      f"{f'{statistics.median([x[0] for x in ce]):.2f} €/Wh' if ce else '—'} | "
+                      f"{f'{model_link(best_e[1])} ({best_e[0]:.2f} €/Wh)' if best_e else '—'} | "
+                      f"{f'{model_link(best_w[1])} ({best_w[0]:.1f} kg)' if best_w else '—'} |"
+                  )
+
+              replacement_section = "\n".join(figs + ["", *cat_lines])
+              md = re.sub(
+                  r"## Key European Market Figures in This Snapshot\n.*?(?=\n## Research Studies & Interactive Tools Built on This Dataset)",
+                  lambda _: replacement_section + "\n",
+                  md,
+                  flags=re.S,
+              )
+              md = re.sub(r"@dataset\{ebikegrid_open_dataset_\d{4},", f"@dataset{{ebikegrid_open_dataset_{year},", md)
+              md = re.sub(r"  year         = \{\d{4}\},", f"  year         = {{{year}}},", md)
+              md = re.sub(r"  version      = \{[^}]+\},", f"  version      = {{{today}}},", md)
+              readme_path.write_text(md, encoding="utf-8")
           PY
 
       - name: Commit updated snapshot
@@ -52,6 +174,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ebikes.csv ebikes.csv.gz datapackage.json LICENSE CITATION.cff
+          git add ebikes.csv ebikes.csv.gz datapackage.json LICENSE README.md CITATION.cff dataset-metadata.json
           git commit -m "chore(dataset): sync snapshot $(date -u +%Y-%m-%d)"
           git push

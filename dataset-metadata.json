@@ -1,7 +1,7 @@
 {
     "title": "European E-Bike Specifications & EUR Prices",
     "subtitle": "Verified e-bike battery Wh, weight, motor torque, EUR prices & €/Wh (ebikegrid)",
-    "id": "ebikegrid/european-ebike-dataset",
+    "id": "ebikegrid/european-e-bike-specs-and-eur-prices",
     "licenses": [
         {
             "name": "CC-BY-4.0"
