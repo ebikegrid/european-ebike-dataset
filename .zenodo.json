@@ -1,8 +1,8 @@
 {
     "title": "ebikegrid European E-Bike Open Dataset",
     "upload_type": "dataset",
-    "publication_date": "2026-12-28",
-    "version": "2026-12-28",
+    "publication_date": "2026-12-31",
+    "version": "2026-12-31",
     "access_right": "open",
     "license": "cc-by-4.0",
     "language": "eng",
@@ -11,7 +11,7 @@
             "name": "ebikegrid"
         }
     ],
-    "description": "<p>Open tabular dataset of <strong>492 active e-bike models</strong> across <strong>22 brands</strong> sold in Europe, with quote-verified technical specifications (battery capacity in Wh, motor system, torque in Nm, complete bike weight in kg), recorded manufacturer provenance URLs, lowest current EUR prices, and battery energy value (€/Wh).</p><p>Published and updated daily by <a href=\"https://ebikegrid.com/\">ebikegrid</a> under CC BY 4.0. Canonical dataset documentation: <a href=\"https://ebikegrid.com/data/\">https://ebikegrid.com/data/</a>. Verification and range-estimation methodology: <a href=\"https://ebikegrid.com/methodology/\">https://ebikegrid.com/methodology/</a>.</p><p>Market studies built on this dataset: <a href=\"https://ebikegrid.com/reports/claimed-vs-estimated-range/\">Claimed vs. estimated e-bike range</a>, <a href=\"https://ebikegrid.com/reports/eur-per-wh-battery-value/\">Battery value (€/Wh) and e-bike prices in Europe</a>, and <a href=\"https://ebikegrid.com/reports/ebike-weight-study/\">How much does an e-bike really weigh?</a>.</p>",
+    "description": "<p>Open tabular dataset of <strong>1615 active e-bike models</strong> across <strong>43 brands</strong> sold in Europe, with quote-verified technical specifications (battery capacity in Wh, motor system, torque in Nm, complete bike weight in kg), recorded manufacturer provenance URLs, lowest current EUR prices, and battery energy value (€/Wh).</p><p>Published and updated daily by <a href=\"https://ebikegrid.com/\">ebikegrid</a> under CC BY 4.0. Canonical dataset documentation: <a href=\"https://ebikegrid.com/data/\">https://ebikegrid.com/data/</a>. Verification and range-estimation methodology: <a href=\"https://ebikegrid.com/methodology/\">https://ebikegrid.com/methodology/</a>.</p><p>Market studies built on this dataset: <a href=\"https://ebikegrid.com/reports/claimed-vs-estimated-range/\">Claimed vs. estimated e-bike range</a>, <a href=\"https://ebikegrid.com/reports/eur-per-wh-battery-value/\">Battery value (€/Wh) and e-bike prices in Europe</a>, and <a href=\"https://ebikegrid.com/reports/ebike-weight-study/\">How much does an e-bike really weigh?</a>.</p>",
     "keywords": [
         "e-bike",
         "pedelec",

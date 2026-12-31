@@ -2,40 +2,42 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25733202.svg)](https://doi.org/10.5281/zenodo.25733202)
 
-Open tabular dataset of **492 active e-bike models** across **22 brands** sold in Europe, with quote-verified technical specifications, manufacturer provenance URLs, lowest current EUR prices, and battery energy value (`€/Wh`). Published by **[ebikegrid](https://ebikegrid.com/)** under **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**.
+Open tabular dataset of **1,615 active e-bike models** across **43 brands** sold in Europe, with quote-verified technical specifications, manufacturer provenance URLs, lowest current EUR prices, and battery energy value (`€/Wh`). Published by **[ebikegrid](https://ebikegrid.com/)** under **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**.
 
 - **Canonical dataset hub**: [https://ebikegrid.com/data/](https://ebikegrid.com/data/)
 - **DOI (Zenodo / CERN)**: [10.5281/zenodo.25733202](https://doi.org/10.5281/zenodo.25733202)
 - **Kaggle mirror**: [https://www.kaggle.com/datasets/ebikegrid/european-e-bike-specs-and-eur-prices](https://www.kaggle.com/datasets/ebikegrid/european-e-bike-specs-and-eur-prices)
 - **Interactive e-bike catalog**: [https://ebikegrid.com/e-bikes/](https://ebikegrid.com/e-bikes/)
 - **Methodology & provenance policy**: [https://ebikegrid.com/methodology/](https://ebikegrid.com/methodology/)
-- **Snapshot date**: `2026-12-28`
-- **SHA-256 (`ebikes.csv`)**: `8e58cb00f9d8f58ca278e8d9827fb3a18513e190dfb395e337cc5a5c1c7e4507`
+- **Snapshot date**: `2026-12-31`
+- **SHA-256 (`ebikes.csv`)**: `563553e3bb71a1fb531b90a4e066a29fb42148df794079ea2325f2af449dd83e`
 - **License**: Creative Commons Attribution 4.0 International (`CC-BY-4.0`)
 
 ## Key European Market Figures in This Snapshot
 
-- **Tracked models**: 492 across 22 brands and 12 categories
-- **Models with recorded manufacturer source URLs**: 492
-- **Median lowest EUR price**: €3,449
-- **Median battery capacity**: 600 Wh
-- **Median battery value**: 5.97 €/Wh
-- **Median complete weight (including battery)**: 25.2 kg
+- **Tracked models**: 1,615 across 43 brands and 12 categories
+- **Models with recorded manufacturer source URLs**: 1,615
+- **Median lowest EUR price**: €4,099
+- **Median battery capacity**: 625 Wh
+- **Median battery value**: 6.85 €/Wh
+- **Median complete weight (including battery)**: 26.6 kg
 
 ## Category Summary
 
 | Category | Models | Median Price | Median Battery | Median €/Wh | Lowest €/Wh | Lightest Complete Weight |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| [Mountain (e-MTB)](https://ebikegrid.com/e-bikes/mountain/) | 144 | €4,849 | 800 Wh | 6.67 €/Wh | [Himiway C5](https://ebikegrid.com/e-bikes/himiway/c5/) (2.60 €/Wh) | [Cube AMS Hybrid ONE44 C:68X SLT 400X](https://ebikegrid.com/e-bikes/cube/ams-hybrid-one44-c-68x-slt-400x/) (16.8 kg) |
-| [City](https://ebikegrid.com/e-bikes/city/) | 123 | €2,899 | 468 Wh | 5.98 €/Wh | [Eskute C202 Step-Over](https://ebikegrid.com/e-bikes/eskute/c202-step-over/) (0.83 €/Wh) | [Canyon Roadlite:ON CF](https://ebikegrid.com/e-bikes/canyon/roadlite-on-cf/) (14.0 kg) |
-| [Trekking](https://ebikegrid.com/e-bikes/trekking/) | 84 | €3,499 | 600 Wh | 5.95 €/Wh | [Fiido Nomads Touring](https://ebikegrid.com/e-bikes/fiido/nomads-touring/) (3.11 €/Wh) | [Cube Kathmandu Hybrid C:62 SLT 400X](https://ebikegrid.com/e-bikes/cube/kathmandu-hybrid-c-62-slt-400x/) (16.3 kg) |
-| [Folding](https://ebikegrid.com/e-bikes/folding/) | 35 | €1,399 | 418 Wh | 2.89 €/Wh | [Eskute D202](https://ebikegrid.com/e-bikes/eskute/d202/) (0.75 €/Wh) | [Lemmo Zero](https://ebikegrid.com/e-bikes/lemmo/zero/) (13.3 kg) |
-| [Cargo](https://ebikegrid.com/e-bikes/cargo/) | 29 | €4,699 | 800 Wh | 5.62 €/Wh | [Engwe LE20](https://ebikegrid.com/e-bikes/engwe/le20/) (1.35 €/Wh) | [ADO Air One Pro](https://ebikegrid.com/e-bikes/ado/air-one-pro/) (25.0 kg) |
-| [Fatbike](https://ebikegrid.com/e-bikes/fatbike/) | 22 | €1,299 | 734.5 Wh | 1.96 €/Wh | [Eskute V202 Retro](https://ebikegrid.com/e-bikes/eskute/v202-retro/) (0.86 €/Wh) | [Fiido M21](https://ebikegrid.com/e-bikes/fiido/m21/) (25.0 kg) |
-| [Gravel](https://ebikegrid.com/e-bikes/gravel/) | 18 | €4,349 | 400 Wh | 11.50 €/Wh | [Fiido C21](https://ebikegrid.com/e-bikes/fiido/c21/) (4.78 €/Wh) | [Cube Nuroad Hybrid C:62 SLT 400X](https://ebikegrid.com/e-bikes/cube/nuroad-hybrid-c-62-slt-400x/) (12.9 kg) |
-| [SUV & Allroad](https://ebikegrid.com/e-bikes/suv/) | 13 | €4,499 | 600 Wh | 6.67 €/Wh | [Tenways AGO X](https://ebikegrid.com/e-bikes/tenways/ago-x/) (3.75 €/Wh) | [Tenways AGO X](https://ebikegrid.com/e-bikes/tenways/ago-x/) (24.3 kg) |
-| [Commuter](https://ebikegrid.com/e-bikes/commuter/) | 9 | €1,399.99 | 691 Wh | 2.13 €/Wh | [Engwe P275 Pro](https://ebikegrid.com/e-bikes/engwe/p275-pro/) (1.59 €/Wh) | [Fiido Air Ultra-Light Carbon Fiber](https://ebikegrid.com/e-bikes/fiido/air-ultra-light-carbon-fiber/) (13.8 kg) |
-| [Road](https://ebikegrid.com/e-bikes/road/) | 7 | €5,499 | 290 Wh | 15.51 €/Wh | [Moustache Dimanche 28 Road 2](https://ebikegrid.com/e-bikes/moustache/dimanche-28-road-2/) (8.50 €/Wh) | [Canyon Endurace:ONfly SUB-10](https://ebikegrid.com/e-bikes/canyon/endurace-onfly-sub-10/) (9.9 kg) |
+| [Trekking](https://ebikegrid.com/e-bikes/trekking/) | 482 | €3,999 | 625 Wh | 6.60 €/Wh | [SachsenRAD E-Trekking R8T Flex III mit Gepäckträger](https://ebikegrid.com/e-bikes/sachsenrad/e-trekking-r8t-flex-iii-mit-gepaecktraeger/) (2.30 €/Wh) | [Rose Backroad AL Plus EQ](https://ebikegrid.com/e-bikes/rose/backroad-al-plus-eq/) (15.5 kg) |
+| [Mountain (e-MTB)](https://ebikegrid.com/e-bikes/mountain/) | 386 | €4,999 | 800 Wh | 6.77 €/Wh | [SachsenRAD E-Racing Mountain Bike R8 Flex III](https://ebikegrid.com/e-bikes/sachsenrad/e-racing-mountain-bike-r8-flex-iii/) (2.11 €/Wh) | [Cube AMS Hybrid ONE44 C:68X SLT 400X](https://ebikegrid.com/e-bikes/cube/ams-hybrid-one44-c-68x-slt-400x/) (16.8 kg) |
+| [City](https://ebikegrid.com/e-bikes/city/) | 303 | €3,299 | 504 Wh | 6.29 €/Wh | [Eskute C202 Step-Over](https://ebikegrid.com/e-bikes/eskute/c202-step-over/) (0.83 €/Wh) | [Canyon Roadlite:ON CF](https://ebikegrid.com/e-bikes/canyon/roadlite-on-cf/) (14.0 kg) |
+| [Cargo](https://ebikegrid.com/e-bikes/cargo/) | 97 | €6,099 | 750 Wh | 9.28 €/Wh | [Engwe LE20](https://ebikegrid.com/e-bikes/engwe/le20/) (1.35 €/Wh) | [ADO Air One Pro](https://ebikegrid.com/e-bikes/ado/air-one-pro/) (25.0 kg) |
+| [Compact](https://ebikegrid.com/e-bikes/compact/) | 96 | €4,499 | 545 Wh | 8.16 €/Wh | [Heybike EC Compact City](https://ebikegrid.com/e-bikes/heybike/ec-compact-city/) (2.13 €/Wh) | [i:SY SKYFLY S10](https://ebikegrid.com/e-bikes/isy/skyfly-s10/) (17.8 kg) |
+| [SUV & Allroad](https://ebikegrid.com/e-bikes/suv/) | 64 | €4,199 | 630 Wh | 6.50 €/Wh | [Engwe E26 3.0 Pro](https://ebikegrid.com/e-bikes/engwe/e26-3-0-pro/) (2.64 €/Wh) | [Kalkhoff Entice L Advance](https://ebikegrid.com/e-bikes/kalkhoff/entice-l-advance/) (22.4 kg) |
+| [Folding](https://ebikegrid.com/e-bikes/folding/) | 45 | €1,499 | 378 Wh | 3.51 €/Wh | [Eskute D202](https://ebikegrid.com/e-bikes/eskute/d202/) (0.75 €/Wh) | [Lemmo Zero](https://ebikegrid.com/e-bikes/lemmo/zero/) (13.3 kg) |
+| [Gravel](https://ebikegrid.com/e-bikes/gravel/) | 44 | €4,649 | 400 Wh | 11.50 €/Wh | [Fiido C21](https://ebikegrid.com/e-bikes/fiido/c21/) (4.78 €/Wh) | [Cube Nuroad Hybrid C:62 SLT 400X](https://ebikegrid.com/e-bikes/cube/nuroad-hybrid-c-62-slt-400x/) (12.9 kg) |
+| [Speed Pedelec (45 km/h)](https://ebikegrid.com/e-bikes/speed-pedelec/) | 43 | €7,009 | 800 Wh | 9.00 €/Wh | [Cube Kathmandu Hybrid 45 800](https://ebikegrid.com/e-bikes/cube/kathmandu-hybrid-45-800/) (6.25 €/Wh) | [i:SY Speed R14 ZR (2022)](https://ebikegrid.com/e-bikes/isy/speed-r14-zr-2022/) (23.7 kg) |
+| [Fatbike](https://ebikegrid.com/e-bikes/fatbike/) | 27 | €1,399 | 749 Wh | 1.95 €/Wh | [Eskute V202 Retro](https://ebikegrid.com/e-bikes/eskute/v202-retro/) (0.86 €/Wh) | [Fiido M21](https://ebikegrid.com/e-bikes/fiido/m21/) (25.0 kg) |
+| [Road](https://ebikegrid.com/e-bikes/road/) | 18 | €6,249 | 400 Wh | 15.88 €/Wh | [Megamo Upon 20](https://ebikegrid.com/e-bikes/megamo/upon-20/) (7.17 €/Wh) | [Canyon Endurace:ONfly SUB-10](https://ebikegrid.com/e-bikes/canyon/endurace-onfly-sub-10/) (9.9 kg) |
+| [Commuter](https://ebikegrid.com/e-bikes/commuter/) | 10 | €1,399.50 | 673 Wh | 2.11 €/Wh | [Engwe P275 Pro](https://ebikegrid.com/e-bikes/engwe/p275-pro/) (1.59 €/Wh) | [Fiido Air Ultra-Light Carbon Fiber](https://ebikegrid.com/e-bikes/fiido/air-ultra-light-carbon-fiber/) (13.8 kg) |
 
 ## Research Studies & Interactive Tools Built on This Dataset
 
@@ -116,7 +118,7 @@ Data source: <a href="https://ebikegrid.com/data/" rel="noopener">ebikegrid Euro
   author       = {{ebikegrid}},
   title        = {{ebikegrid European E-Bike Open Dataset}},
   year         = {2026},
-  version      = {2026-12-28},
+  version      = {2026-12-31},
   doi          = {10.5281/zenodo.25733202},
   url          = {https://ebikegrid.com/data/},
   note         = {GitHub mirror: https://github.com/ebikegrid/european-ebike-dataset — Licensed under CC BY 4.0}

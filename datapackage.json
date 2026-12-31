@@ -17,9 +17,9 @@
             "path": "https://ebikegrid.com/"
         }
     ],
-    "rowCount": 492,
-    "bytes": 190980,
-    "sha256": "8e58cb00f9d8f58ca278e8d9827fb3a18513e190dfb395e337cc5a5c1c7e4507",
+    "rowCount": 1615,
+    "bytes": 664686,
+    "sha256": "563553e3bb71a1fb531b90a4e066a29fb42148df794079ea2325f2af449dd83e",
     "resources": [
         {
             "name": "ebikes",
@@ -28,10 +28,10 @@
             "format": "csv",
             "mediatype": "text/csv",
             "encoding": "utf-8",
-            "bytes": 190980,
-            "hash": "sha256:8e58cb00f9d8f58ca278e8d9827fb3a18513e190dfb395e337cc5a5c1c7e4507",
-            "sha256": "8e58cb00f9d8f58ca278e8d9827fb3a18513e190dfb395e337cc5a5c1c7e4507",
-            "rowCount": 492,
+            "bytes": 664686,
+            "hash": "sha256:563553e3bb71a1fb531b90a4e066a29fb42148df794079ea2325f2af449dd83e",
+            "sha256": "563553e3bb71a1fb531b90a4e066a29fb42148df794079ea2325f2af449dd83e",
+            "rowCount": 1615,
             "dialect": {
                 "csv": {
                     "delimiter": ",",
@@ -187,10 +187,10 @@
             "format": "csv.gz",
             "mediatype": "application/gzip",
             "compression": "gzip",
-            "bytes": 21310,
-            "hash": "sha256:968df6fbe0d9c983b1ca267947f8ec712a26587c7de1fd14d5cf73fb0f171aef",
-            "sha256": "968df6fbe0d9c983b1ca267947f8ec712a26587c7de1fd14d5cf73fb0f171aef",
-            "rowCount": 492
+            "bytes": 64941,
+            "hash": "sha256:404d29ca1865191958666bf9959fb50bb6544decfcd5772f862f0b88a37b14c7",
+            "sha256": "404d29ca1865191958666bf9959fb50bb6544decfcd5772f862f0b88a37b14c7",
+            "rowCount": 1615
         }
     ]
 }

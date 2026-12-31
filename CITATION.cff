@@ -8,7 +8,7 @@ authors:
 doi: "10.5281/zenodo.25733202"
 repository-code: "https://github.com/ebikegrid/european-ebike-dataset"
 url: "https://ebikegrid.com/data/"
-abstract: "Open dataset of 492 e-bike models across 22 brands sold in Europe with quote-verified technical specifications, recorded manufacturer source URLs, lowest current EUR prices, and EUR/Wh battery energy value."
+abstract: "Open dataset of 1615 e-bike models across 43 brands sold in Europe with quote-verified technical specifications, recorded manufacturer source URLs, lowest current EUR prices, and EUR/Wh battery energy value."
 keywords:
   - e-bike
   - pedelec
@@ -17,5 +17,5 @@ keywords:
   - battery-capacity
   - micromobility
 license: CC-BY-4.0
-version: "2026-12-28"
-date-released: "2026-12-28"
+version: "2026-12-31"
+date-released: "2026-12-31"
